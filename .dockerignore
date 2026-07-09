@@ -1,0 +1,21 @@
+# Never copy a host node_modules into the image (it may not match the container
+# platform, and for an project we want a clean install inside the box).
+node_modules
+dist
+.git
+
+# Local secrets / env — keep them out of the image.
+.env
+.env.*
+!.env.default
+
+# Docker meta and docs that the build doesn't need.
+Dockerfile
+.dockerignore
+docker-compose.yml
+.devcontainer
+DOCKER.md
+
+# Misc
+*.log
+Tasks_Document.pdf

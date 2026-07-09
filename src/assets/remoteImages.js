@@ -24,6 +24,11 @@ export const showcaseAssets = [
     tags: ['Income Asset', 'Regulated RWA'],
     specs: { units: '124', occupancy: '96%', yield: '8.8%' },
     raise: '72%',
+    type: 'Multifamily',
+    min: '$500',
+    status: 'Open',
+    risk: 'Low',
+    memo: 'Stabilized Class-A multifamily fund with strong occupancy and contracted rental income across the Miami metro.',
   },
   {
     id: 'VX-DAL-004',
@@ -35,6 +40,11 @@ export const showcaseAssets = [
     tags: ['Commercial', 'Lease-Backed'],
     specs: { units: '1', occupancy: '100%', yield: '9.6%' },
     raise: '64%',
+    type: 'Logistics',
+    min: '$1,000',
+    status: 'Open',
+    risk: 'Moderate',
+    memo: 'Single-tenant logistics warehouse on a long-term net lease to an investment-grade distribution operator.',
   },
   {
     id: 'VX-AUS-009',
@@ -46,6 +56,11 @@ export const showcaseAssets = [
     tags: ['Portfolio', 'Quarterly Yield'],
     specs: { units: '38', occupancy: '94%', yield: '7.9%' },
     raise: '81%',
+    type: 'Mixed-use',
+    min: '$750',
+    status: 'Priority',
+    risk: 'Moderate',
+    memo: 'Diversified mixed-use portfolio blending residential and retail units with quarterly yield distributions.',
   },
 ];
 

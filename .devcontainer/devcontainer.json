@@ -1,0 +1,20 @@
+{
+  "name": "VaultX (sandboxed)",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/app",
+  "remoteUser": "node",
+  // Keep the container alive so you attach and run `npm run dev` yourself in the
+  // integrated terminal, rather than the compose CMD auto-starting the server.
+  "overrideCommand": true,
+  "forwardPorts": [5173, 4173],
+  "portsAttributes": {
+    "5173": { "label": "Vite dev" },
+    "4173": { "label": "Vite preview" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"]
+    }
+  }
+}

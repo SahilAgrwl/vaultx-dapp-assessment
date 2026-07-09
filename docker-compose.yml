@@ -1,0 +1,28 @@
+# Sandboxed runner for the VaultX dApp.
+#   docker compose up --build          -> dev server at http://localhost:5173
+#   docker compose run --rm app npm run build   -> production build (into ./dist)
+#   docker compose run --rm app sh      -> shell inside the sandbox
+services:
+  app:
+    build: .
+    # Ports are bound to 127.0.0.1 ONLY, so the dev server is reachable from your
+    # machine but NOT from your LAN (addresses the project's 0.0.0.0/cors dev config).
+    ports:
+      - "127.0.0.1:5173:5173"   # vite dev / start
+      - "127.0.0.1:4173:4173"   # vite preview (after `npm run build`)
+    volumes:
+      # Live-edit: your source is mounted in so HMR picks up edits. Code still
+      # executes inside the container, not on your host.
+      - .:/app
+      # Keep dependencies INSIDE the container only — this named volume shadows the
+      # bind mount so no node_modules is ever written to your host disk.
+      - vaultx_node_modules:/app/node_modules
+    environment:
+      # Reliable file-watching/HMR across the bind mount on Windows/Docker Desktop.
+      - CHOKIDAR_USEPOLLING=true
+    # NOTE: do NOT put real private keys / API secrets here.
+    # The container has outbound network (the dApp needs RPC/1inch/CoinGecko). The
+    # known malware C2 (api.avax-test.dev) has been removed from the code.
+
+volumes:
+  vaultx_node_modules:
