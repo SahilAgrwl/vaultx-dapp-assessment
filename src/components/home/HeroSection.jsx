@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { brandImages, showcaseAssets } from 'assets/remoteImages';
+import AssetDetailDrawer from 'components/assets/AssetDetailDrawer';
 
 function MiniStat({ label, value }) {
   return (
@@ -11,11 +12,16 @@ function MiniStat({ label, value }) {
   );
 }
 
-function AssetCard({ asset, active, setActive }) {
+function AssetCard({ asset, active, setActive, onOpenDetails }) {
   const navigate = useNavigate();
   return (
     <div className="vx-card-strong" style={{ overflow: 'hidden' }}>
-      <div style={{ position: 'relative', height: 320 }}>
+      <div
+        onClick={onOpenDetails}
+        role="button"
+        aria-label={`View ${asset.name} details`}
+        style={{ position: 'relative', height: 320, cursor: 'pointer' }}
+      >
         <img src={asset.img} alt={asset.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(8,19,17,.72) 0%, rgba(8,19,17,.06) 56%, rgba(8,19,17,.08) 100%)' }} />
         <div style={{ position: 'absolute', top: 18, left: 18, right: 18, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
@@ -78,6 +84,7 @@ function AssetCard({ asset, active, setActive }) {
 
 export default function HeroSection() {
   const [active, setActive] = useState(0);
+  const [detailAsset, setDetailAsset] = useState(null);
   const navigate = useNavigate();
   const asset = showcaseAssets[active];
 
@@ -111,9 +118,10 @@ export default function HeroSection() {
             <MiniStat label="Presale rate" value="2M VTX" />
           </div>
         </div>
-        <AssetCard asset={asset} active={active} setActive={setActive} />
+        <AssetCard asset={asset} active={active} setActive={setActive} onOpenDetails={() => setDetailAsset(asset)} />
       </div>
       <style>{`@media(max-width:980px){section .vx-container{grid-template-columns:1fr!important}.vx-card{grid-template-columns:1fr!important}}`}</style>
+      <AssetDetailDrawer asset={detailAsset} open={Boolean(detailAsset)} onClose={() => setDetailAsset(null)} />
     </section>
   );
 }
